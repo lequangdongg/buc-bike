@@ -4,7 +4,7 @@ import PriceCalculator from '../PriceCalculator.astro';
 import { useTranslations } from '../../i18n';
 import type { Locale } from '../../i18n/config';
 import { buildProductsJsonLd } from '../../lib/seo';
-import { DAILY_RATE, OVER_7_DAYS_RATE, OVER_10_DAYS_RATE, formatVnd } from '../../data/pricing';
+import { DAILY_RATE, OVER_3_DAYS_RATE, OVER_7_DAYS_RATE, OVER_10_DAYS_RATE, formatVnd } from '../../data/pricing';
 import { BUSINESS } from '../../data/business';
 
 interface Props {
@@ -17,9 +17,10 @@ const t = await useTranslations(locale);
 const plans = t('price.plans', { returnObjects: true }) as { name: string; note: string }[];
 const tiers = [
   { ...plans[0], price: DAILY_RATE, days: 1, best: false },
-  { ...plans[1], price: OVER_7_DAYS_RATE, days: 7, best: false },
-  { ...plans[2], price: OVER_10_DAYS_RATE, days: 10, best: true },
-  { ...plans[3], price: null, days: 30, best: false },
+  { ...plans[1], price: OVER_3_DAYS_RATE, days: 3, best: false },
+  { ...plans[2], price: OVER_7_DAYS_RATE, days: 7, best: false },
+  { ...plans[3], price: OVER_10_DAYS_RATE, days: 10, best: true },
+  { ...plans[4], price: null, days: 30, best: false },
 ];
 const perks = t('price.perks', { returnObjects: true }) as { title: string; body: string }[];
 const faq = t('price.faq', { returnObjects: true }) as { q: string; a: string }[];
@@ -61,7 +62,7 @@ const kicker = 'font-display text-sm font-medium uppercase tracking-[0.2em] text
               <button
                 type="button"
                 data-tier-days={tier.days}
-                aria-pressed={i === 0 ? 'true' : 'false'}
+                aria-pressed={i === 1 ? 'true' : 'false'}
                 class="flex min-h-[76px] cursor-pointer items-center justify-between gap-3 rounded-card border border-(--line) bg-(--card) px-[18px] py-3.5 text-left transition duration-300 hover:translate-x-1 hover:border-accent aria-pressed:border-accent aria-pressed:bg-(--card-2) lg:min-h-[92px] lg:px-6 lg:py-5"
               >
                 <span class="flex flex-col gap-[3px]">

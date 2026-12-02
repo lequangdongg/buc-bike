@@ -235,8 +235,12 @@
         "note": "Short trips"
       },
       {
-        "name": "From 7 days",
+        "name": "From 3 days",
         "note": "Lower daily rate"
+      },
+      {
+        "name": "From 7 days",
+        "note": "Weekly rate"
       },
       {
         "name": "From 10 days",

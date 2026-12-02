@@ -1,5 +1,5 @@
 ---
-import { DAILY_RATE, OVER_7_DAYS_RATE, OVER_10_DAYS_RATE } from '../data/pricing';
+import { DAILY_RATE, OVER_3_DAYS_RATE, OVER_7_DAYS_RATE, OVER_10_DAYS_RATE } from '../data/pricing';
 import { BUSINESS } from '../data/business';
 import { useTranslations } from '../i18n';
 import type { Locale } from '../i18n/config';
@@ -14,6 +14,7 @@ const t = await useTranslations(locale);
 <div
   data-calc
   data-daily={DAILY_RATE}
+  data-over3={OVER_3_DAYS_RATE}
   data-over7={OVER_7_DAYS_RATE}
   data-over10={OVER_10_DAYS_RATE}
   data-contact={t('price.contact_us')}
@@ -116,11 +117,12 @@ const t = await useTranslations(locale);
       range.dataset.bound = '1';
 
       const daily = Number(el.dataset.daily);
+      const over3 = Number(el.dataset.over3);
       const over7 = Number(el.dataset.over7);
       const over10 = Number(el.dataset.over10);
       const format = (amount: number) => `${new Intl.NumberFormat('vi-VN').format(amount)} ₫`;
-      const rateFor = (days: number) => (days < 7 ? daily : days < 10 ? over7 : over10);
-      const tierFor = (days: number) => (days < 7 ? 0 : days < 10 ? 1 : days < 30 ? 2 : 3);
+      const rateFor = (days: number) => (days <= 2 ? daily : days < 7 ? over3 : days < 10 ? over7 : over10);
+      const tierFor = (days: number) => (days <= 2 ? 0 : days < 7 ? 1 : days < 10 ? 2 : days < 30 ? 3 : 4);
 
       const daysEl = el.querySelector('[data-calc-days]');
       const unitEl = el.querySelector('[data-calc-unit]');

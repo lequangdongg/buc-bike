@@ -235,8 +235,12 @@
         "note": "Chuyến ngắn"
       },
       {
-        "name": "Từ 7 ngày",
+        "name": "Từ 3 ngày",
         "note": "Giá ngày thấp hơn"
+      },
+      {
+        "name": "Từ 7 ngày",
+        "note": "Giá theo tuần"
       },
       {
         "name": "Từ 10 ngày",
