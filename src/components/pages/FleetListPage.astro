@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { useTranslations } from '../../i18n';
 import { localizePath, type Locale } from '../../i18n/config';
 import { BIKES, type Bike } from '../../data/fleet';
-import { DAILY_RATE, OVER_3_DAYS_RATE, WEEKLY_RATE, formatVnd } from '../../data/pricing';
+import { DAILY_RATE, OVER_7_DAYS_RATE, OVER_10_DAYS_RATE, formatVnd } from '../../data/pricing';
 import { buildProductsJsonLd } from '../../lib/seo';
 
 interface Props {
@@ -26,8 +26,8 @@ const includes = t('price.includes', { returnObjects: true }) as string[];
 const plans = t('price.plans', { returnObjects: true }) as { name: string; note: string }[];
 const rates = [
   { name: plans[0].name, price: DAILY_RATE, accent: false },
-  { name: plans[1].name, price: OVER_3_DAYS_RATE, accent: false },
-  { name: plans[2].name, price: WEEKLY_RATE, accent: true },
+  { name: plans[1].name, price: OVER_7_DAYS_RATE, accent: false },
+  { name: plans[2].name, price: OVER_10_DAYS_RATE, accent: true },
 ];
 
 const kicker = 'font-display text-sm font-medium uppercase tracking-[0.2em] text-(--accent-text)';

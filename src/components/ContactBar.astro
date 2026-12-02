@@ -1,6 +1,6 @@
 ---
 import { BUSINESS } from '../data/business';
-import { WEEKLY_RATE, formatVnd } from '../data/pricing';
+import { OVER_10_DAYS_RATE, formatVnd } from '../data/pricing';
 import { useTranslations } from '../i18n';
 import type { Locale } from '../i18n/config';
 
@@ -70,7 +70,7 @@ const channels = [
     <div class="flex flex-col leading-tight">
       <span class="text-xs text-(--muted)">{t('fleet.from')}</span>
       <span class="font-display text-[17px] font-bold tabular-nums">
-        {formatVnd(WEEKLY_RATE)}
+        {formatVnd(OVER_10_DAYS_RATE)}
         <span class="font-body text-[13px] font-normal text-(--muted)">{t('price.per_day')}</span>
       </span>
     </div>

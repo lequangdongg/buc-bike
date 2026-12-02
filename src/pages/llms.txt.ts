@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { BUSINESS } from '../data/business';
 import { BIKES } from '../data/fleet';
-import { DAILY_RATE, OVER_3_DAYS_RATE, WEEKLY_RATE, formatVnd } from '../data/pricing';
+import { DAILY_RATE, OVER_7_DAYS_RATE, OVER_10_DAYS_RATE, formatVnd } from '../data/pricing';
 import { LOCALES } from '../i18n/config';
 
 // /llms.txt — a concise, machine-readable brief for LLMs and AI answer engines
@@ -43,8 +43,8 @@ ${fleet}
 
 ## Pricing (VND, per day)
 - 1–2 days: ${formatVnd(DAILY_RATE)}/day
-- From 3 days: ${formatVnd(OVER_3_DAYS_RATE)}/day (−20%)
-- Weekly or longer: ${formatVnd(WEEKLY_RATE)}/day (best value)
+- From 7 days: ${formatVnd(OVER_7_DAYS_RATE)}/day (−20%)
+- From 10 days: ${formatVnd(OVER_10_DAYS_RATE)}/day (best value)
 - Monthly: contact us for a custom rate
 Every rental includes a free helmet, phone mount, 24h roadside support and free delivery in ${a.city}.
 

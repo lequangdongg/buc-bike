@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { useTranslations } from '../../i18n';
 import { localizePath, type Locale } from '../../i18n/config';
 import { BIKES, type Bike } from '../../data/fleet';
-import { DAILY_RATE, OVER_3_DAYS_RATE, WEEKLY_RATE, formatVnd } from '../../data/pricing';
+import { DAILY_RATE, OVER_7_DAYS_RATE, OVER_10_DAYS_RATE, formatVnd } from '../../data/pricing';
 import { BUSINESS } from '../../data/business';
 
 interface Props {
@@ -29,8 +29,8 @@ const batteryNote =
 const plans = t('price.plans', { returnObjects: true }) as { name: string; note: string }[];
 const rates = [
   { name: plans[0].name, price: DAILY_RATE },
-  { name: plans[1].name, price: OVER_3_DAYS_RATE },
-  { name: plans[2].name, price: WEEKLY_RATE },
+  { name: plans[1].name, price: OVER_7_DAYS_RATE },
+  { name: plans[2].name, price: OVER_10_DAYS_RATE },
 ];
 const highlights =
   bike.id === 'feliz-lite' ? (t('showcase.points', { returnObjects: true }) as { title: string; body: string }[]) : [];
@@ -110,7 +110,7 @@ const kicker = 'font-display text-sm font-medium uppercase tracking-[0.2em] text
         <div class="enter mt-5 flex flex-col gap-[18px] rounded-card border border-(--line) bg-(--card) p-5" style="--d:.56s">
           <p class="flex items-baseline gap-2 text-[15px] text-(--muted)">
             <span>{t('fleet.from')}</span>
-            <span class="font-display text-[clamp(2.25rem,3.6vw,3rem)] font-bold leading-none tabular-nums text-(--accent-text)">{formatVnd(WEEKLY_RATE)}</span>
+            <span class="font-display text-[clamp(2.25rem,3.6vw,3rem)] font-bold leading-none tabular-nums text-(--accent-text)">{formatVnd(OVER_10_DAYS_RATE)}</span>
             <span>{t('price.per_day')}</span>
           </p>
           <dl class="grid grid-cols-3 border-t border-(--line)">
